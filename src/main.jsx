@@ -5,10 +5,13 @@ import App from "./App.jsx";
 import { RouterProvider } from "react-router-dom";
 import { ToastContainer } from "react-toastify";
 import { routes } from "./routes/MainRoutes.jsx";
+import { RecipeContextProvider } from "./context/RecipeContext.jsx";
 
 createRoot(document.getElementById("root")).render(
-  <RouterProvider router={routes}>
-    <ToastContainer />
-    <App />
-  </RouterProvider>,
+  <RecipeContextProvider>
+    <RouterProvider router={routes}>
+      <ToastContainer />
+      <App />
+    </RouterProvider>
+  </RecipeContextProvider>,
 );

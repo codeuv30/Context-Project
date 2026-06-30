@@ -2,18 +2,30 @@ import { createBrowserRouter } from "react-router-dom";
 import Home from "../pages/Home";
 import Recipes from "../pages/Recipes";
 import About from "../pages/About";
+import MainLayout from "../app/layouts/MainLayout";
+import Create from "../pages/Create";
 
 export const routes = createBrowserRouter([
-    {
+  {
+    path: "",
+    element: <MainLayout />,
+    children: [
+      {
         path: "/",
-        element: <Home />
-    },
-    {
+        element: <Home />,
+      },
+      {
         path: "/recipes",
-        element: <Recipes />
-    },
-    {
+        element: <Recipes />,
+      },
+      {
+        path: "/create",
+        element: <Create />,
+      },
+      {
         path: "/about",
-        element: <About />
-    }
-])
+        element: <About />,
+      },
+    ],
+  },
+]);
