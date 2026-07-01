@@ -4,6 +4,8 @@ import Markdown from "../components/Markdown";
 import { nanoid } from "nanoid";
 import { useContext } from "react";
 import { RecipeContext } from "../context/RecipeContext";
+import { toast } from "react-toastify";
+import { useNavigate } from "react-router-dom";
 
 const FIELD_CLASS =
   "w-full bg-transparent border-b border-[#393532] outline-0 py-2 px-1 placeholder:text-[#d5ccc5] focus:border-[#e1d6c6] transition-colors duration-200";
@@ -22,12 +24,14 @@ const Create = () => {
     handleSubmit,
     watch,
     formState: { errors },
-    reset
+    reset,
   } = useForm();
 
   const instructions = watch("instructions", "");
-  
+
   const { data, setData } = useContext(RecipeContext);
+
+  const navigate = useNavigate();
 
   const onSubmit = (newData) => {
     newData.id = nanoid();
@@ -38,6 +42,10 @@ const Create = () => {
     localStorage.setItem("data", JSON.stringify(copyData));
 
     setData(copyData);
+
+    toast.success("Recipe created successfully!");
+
+    navigate("/recipes");
 
     reset();
   };

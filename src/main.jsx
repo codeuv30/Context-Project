@@ -9,8 +9,8 @@ import { RecipeContextProvider } from "./context/RecipeContext.jsx";
 
 createRoot(document.getElementById("root")).render(
   <RecipeContextProvider>
+    <ToastContainer />
     <RouterProvider router={routes}>
-      <ToastContainer />
       <App />
     </RouterProvider>
   </RecipeContextProvider>,
